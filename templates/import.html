@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="back-link" href="{{ url_for('listing',module='findings') }}">← Pentest findings</a>
+<div class="page-heading"><div><h1>Import pentest findings</h1><p>Load the original CSV without modifying source evidence.</p></div><a class="button secondary" href="{{ url_for('sample') }}">↓ Sample CSV</a></div>
+<form class="card panel editor" method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><h2>Select CSV</h2><div class="upload-box"><span class="upload-mark">↑</span><label for="file">CSV file, UTF-8, maximum 1 MB</label><input type="file" id="file" name="file" required accept=".csv,text/csv"></div><div class="callout"><strong>Import rules</strong><p>Exact duplicates are skipped. A conflicting ID or invalid row cancels the entire import. Existing source records are never overwritten. New records need risk evaluation and mapping review.</p></div><h3>Required columns</h3><div class="code-chips">{% for h in headers %}<code>{{ h }}</code>{% endfor %}</div><div class="form-actions"><a class="button secondary" href="{{ url_for('listing',module='findings') }}">Cancel</a><button class="button primary">Import CSV</button></div></form>
+{% endblock %}

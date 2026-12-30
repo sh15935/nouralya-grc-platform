@@ -1,0 +1,60 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge,baseline with context %}
+{% block content %}
+<div class="page-heading dashboard-heading">
+  <div><h1>Risk &amp; compliance dashboard</h1><p>Clinique Nouralya — assessment of vulnerabilities, business risks and selected security controls.</p></div>
+  <a class="button primary" href="{{ url_for('import_findings') }}">Import findings</a>
+</div>
+<section aria-label="Summary" class="summary-grid">
+  {% for label,value,foot,module in [
+  ('Assets',counts.assets,'Business and supporting assets','assets'),
+  ('Pentest findings',counts.findings,'Original reported findings','findings'),
+  ('Critical risks',counts.critical,'Proposed baseline ratings','risks'),
+  ('Verified residual risks',counts.verified,'With evidence and review','verification')] %}
+  <a class="metric card {{ 'critical-metric' if module=='risks' }}" href="{{ url_for('listing',module=module,level='Critical') if module=='risks' else url_for('listing',module=module) }}">
+    <span class="metric-top">{{ label }}</span><strong class="metric-number">{{ value }}</strong><small>{{ foot }}</small>
+  </a>
+  {% endfor %}
+</section>
+<div class="dashboard-grid risk-analysis">
+  <section class="card panel">
+    <div class="section-heading"><div><h2>Baseline risk matrix</h2><p>Score = likelihood × impact</p></div><a href="{{ url_for('methodology') }}">Methodology</a></div>
+    <div class="matrix-wrap"><div class="matrix-axis">Likelihood</div><div class="matrix">
+      {% for l in range(5,0,-1) %}<div class="axis-label">{{ l }}</div>{% for i in range(1,6) %}<a title="Likelihood {{ l }}, impact {{ i }}, {{ matrix[(l,i)] }} risks" class="matrix-cell {{ level(l*i)|lower }}" href="{{ url_for('listing',module='risks',level=level(l*i)) }}"><span>{{ l*i }}</span>{% if matrix[(l,i)] %}<strong>{{ matrix[(l,i)] }} {{ 'risk' if matrix[(l,i)]==1 else 'risks' }}</strong>{% endif %}</a>{% endfor %}{% endfor %}
+      <div></div>{% for i in range(1,6) %}<div class="axis-label bottom">{{ i }}</div>{% endfor %}
+    </div></div><div class="axis-bottom">Impact</div>
+    <div class="legend">{% for l in ('Low','Medium','High','Critical') %}<span><i class="legend-dot {{ l|lower }}"></i>{{ l }}</span>{% endfor %}</div>
+  </section>
+  <section class="card panel">
+    <div class="section-heading"><div><h2>Risk distribution</h2><p>{{ counts.total }} baseline risk records</p></div><a href="{{ url_for('listing',module='risks') }}">Risk register</a></div>
+    <div class="distribution">
+    {% for l in levels %}<div class="bar-row"><span>{{ l }}</span><div class="track"><div class="bar {{ l|lower }}" style="width:{{ (distribution[l]/counts.total*100) if counts.total else 0 }}%"></div></div><strong>{{ distribution[l] }}</strong></div>{% endfor %}
+    {% if distribution['Not assessed'] %}<p class="muted">{{ distribution['Not assessed'] }} not yet scored.</p>{% endif %}
+    </div>
+    <hr>
+    <h3>Follow-up progress</h3>
+    <div class="progress-line"><span>Audit criteria reviewed</span><strong>{{ counts.reviewed }} / {{ counts.audits }}</strong></div><div class="track"><div class="bar progress" style="width:{{ 100*counts.reviewed/counts.audits if counts.audits else 0 }}%"></div></div>
+    <div class="progress-line"><span>Actions implemented</span><strong>{{ counts.implemented }} / {{ actions|length }}</strong></div><div class="track"><div class="bar progress" style="width:{{ 100*counts.implemented/actions|length if actions|length else 0 }}%"></div></div>
+    <p class="tiny-note">Baseline ratings are proposed. Implementation alone does not confirm residual risk or compliance.</p>
+  </section>
+</div>
+<section class="card audit-overview">
+  <div class="section-heading"><div><h2>ISO 27001 control assessment</h2><p>Assessment of selected Annex A control criteria</p></div><a href="{{ url_for('listing',module='audit') }}">Audit workpapers</a></div>
+  <div class="audit-kpis">
+    <a href="{{ url_for('listing',module='controls') }}"><span>Controls in scope</span><strong>{{ counts.controls }}</strong></a>
+    <a href="{{ url_for('listing',module='audit',q='Gap identified') }}"><span>Initial gaps identified</span><strong class="source-gap">{{ source_counts.gaps or 0 }}</strong><small>{{ source_counts.pending_gaps or 0 }} awaiting review</small></a>
+    <a href="{{ url_for('listing',module='audit') }}"><span>Additional criteria not initially assessed</span><strong>{{ source_counts.complementary or 0 }}</strong></a>
+    <a href="{{ url_for('listing',module='evidence') }}"><span>Evidence records</span><strong>{{ evidence_count }}</strong></a>
+  </div>
+  <p class="audit-disclaimer">Assessment review progress: {{ counts.reviewed }}/{{ counts.audits }}. Scope: selected controls, not a certification assessment.</p>
+</section>
+<div class="dashboard-grid bottom-grid">
+<section class="card panel"><div class="section-heading"><div><h2>Priority risks</h2><p>Highest baseline scores first</p></div><a href="{{ url_for('listing',module='risks') }}">View register</a></div>
+<div class="table-scroll"><table><thead><tr><th>Risk</th><th>Score</th><th>Level</th></tr></thead><tbody>
+{% for r in priorities %}<tr><td><a class="record-link" href="{{ url_for('detail',module='risks',rid=r.id) }}">{{ r.id }}</a><div class="table-title">{{ r.title|role_text }}</div></td><td>{{ score(r.likelihood,r.impact) if score(r.likelihood,r.impact) is not none else '—' }}/25</td><td>{{ badge(level(score(r.likelihood,r.impact))) }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="card panel"><div class="section-heading"><div><h2>Priority retests</h2><p>Selected corrective actions</p></div><a href="{{ url_for('listing',module='verification') }}">View retests</a></div>
+{% for r in ver if r.priority=='Priority retest' %}<a class="action-item" href="{{ url_for('detail',module='verification',rid=r.id) }}"><div class="action-copy"><strong>{{ r.risk_id }} · {{ r.risk_title|role_text }}</strong><small>{{ r.action_id }} · {{ r.result }}</small></div>{{ badge('Verified' if residual(r) is not none else 'Open') }}</a>{% else %}<p class="muted">No priority retest selected.</p>{% endfor %}
+<div class="callout"><strong>Verification criteria</strong><p>Actual residual risk is recorded only when implementation, a passing retest, evidence and independent review are documented.</p></div>
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% macro badge(value) -%}
+<span class="badge {{ value|default('Not assessed',true)|lower|replace(' ','-')|replace('(','')|replace(')','') }}">{{ value or 'Not assessed' }}</span>
+{%- endmacro %}
+{% macro baseline(l,i) -%}
+{% set s=score(l,i) %}<span class="score-pill {{ level(s)|lower|replace(' ','-') }}">{{ s if s is not none else '—' }}</span> {{ badge(level(s)) }}
+{%- endmacro %}
+{% macro field(f,data) -%}
+{% set val=data.get(f.name,'') %}
+<div class="field {{ 'wide' if f.kind=='textarea' }}"><label for="{{ f.name }}">{{ f.label }}{% if f.required %}<span class="req"> *</span>{% endif %}</label>
+{% if f.kind=='select' %}
+<select id="{{ f.name }}" name="{{ f.name }}" {{ 'required' if f.required }}><option value="">Select…</option>{% for v,l in f.choices %}<option value="{{ v }}" {{ 'selected' if val is not none and val|string==v|string }}>{{ l|role_text }}</option>{% endfor %}</select>
+{% elif f.kind=='textarea' %}
+<textarea id="{{ f.name }}" name="{{ f.name }}" rows="4" maxlength="10000" {{ 'required' if f.required }}>{{ (val if val is not none else '')|role_text }}</textarea>
+{% else %}
+<input id="{{ f.name }}" name="{{ f.name }}" type="{{ f.kind }}" maxlength="10000" value="{{ (val if val is not none else '')|role_text }}" {{ 'required' if f.required }}>
+{% endif %}</div>
+{%- endmacro %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from 'macros.html' import field with context %}
+{% block content %}
+<a class="back-link" href="{{ url_for('detail',module=module,rid=rid) if editing else url_for('listing',module=module) }}">← Back</a>
+<div class="page-heading"><div><h1>{{ title|capitalize }}</h1><p>Fields marked * are required.</p></div></div>
+{% if module=='verification' %}<div class="notice">Record independent reviewer approval only after documented implementation and successful retest. The actual score remains unavailable until every evidence requirement is met.</div>{% elif module=='evidence' %}<div class="notice">Use references only; do not enter credentials, actual patient data or secrets. Source records are historical. For new versions, add a separate evidence reference.</div>{% elif module=='findings' %}<div class="notice">The original finding is read-only. Any approved correction must be referenced here, not silently substituted.</div>{% elif module=='treatments' %}<div class="notice">Changing implementation or the verification criterion reopens the corresponding retest.</div>{% endif %}
+<form class="card panel editor" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="form-grid">{% for f in fields %}{{ field(f,data) }}{% endfor %}</div><div class="form-actions"><a class="button secondary" href="{{ url_for('detail',module=module,rid=rid) if editing else url_for('listing',module=module) }}">Cancel</a><button class="button primary" type="submit">Save changes</button></div></form>
+{% endblock %}

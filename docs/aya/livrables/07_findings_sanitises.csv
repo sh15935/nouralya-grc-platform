@@ -1,0 +1,7 @@
+﻿finding_id,title,component,severity,reported_cvss,vector,cwe,status,evidence_ids,source,asset_id,risk_id
+V01,Insecure Direct Object Reference on patient dossier,web/espace,High,8.1,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N,CWE-639,Confirmed,EV-01-P;EV-01-C,findings_nouralya.csv,,
+V02,SQL injection in doctor search,api/public,Critical,9.8,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L,CWE-89,Confirmed,EV-02-P;EV-02-C,findings_nouralya.csv,,
+V03,No rate limiting lockout or MFA on login,server/auth,High,7.5,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N,CWE-307,Confirmed,EV-03-P;EV-03-C,findings_nouralya.csv,,
+V04,Unsalted MD5 password hashing,server/users table,High,7.2,CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:N,CWE-916,Confirmed,EV-04-P;EV-04-C,findings_nouralya.csv,,
+V05,Incomplete security event logging,server/audit,Medium,4.3,CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N,CWE-778,Confirmed,EV-05-P;EV-05-C,findings_nouralya.csv,,
+V06,Unauthenticated database backup exposure,server/backup,Critical,7.5,CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N,CWE-306,Confirmed,EV-06-P;EV-06-C,findings_nouralya.csv,,

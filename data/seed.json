@@ -1,0 +1,905 @@
+{
+  "assets": [
+    [
+      "AST-01",
+      "Patient medical records",
+      "Business information",
+      "Patient dossiers, consultations and clinical record content.",
+      "Clinical service lead",
+      "V01, V06",
+      "Critical",
+      "Critical",
+      "Critical",
+      "Confidential health information; incorrect or unavailable records could affect care."
+    ],
+    [
+      "AST-02",
+      "User accounts and credentials",
+      "Business information",
+      "Account identities, roles and password hashes.",
+      "Application administrator",
+      "V02, V03, V04, V06",
+      "Critical",
+      "High",
+      "High",
+      "Exposure enables account compromise; changes to roles or access may disrupt access."
+    ],
+    [
+      "AST-03",
+      "Appointment and consultation data",
+      "Business information",
+      "Appointment schedules, booking records and consultation information.",
+      "Clinic administration",
+      "V06 (consultations); README (appointments)",
+      "Critical",
+      "High",
+      "High",
+      "Consultation data may be sensitive; incorrect or missing schedules disrupt care coordination."
+    ],
+    [
+      "AST-04",
+      "Clinic web application",
+      "Supporting software",
+      "React/Vite interface and Node.js/Express application and API.",
+      "Application owner",
+      "V01, V02; README",
+      "High",
+      "Critical",
+      "Critical",
+      "Application compromise may expose information, alter workflows or interrupt clinic operations."
+    ],
+    [
+      "AST-05",
+      "PostgreSQL database",
+      "Supporting technology",
+      "Relational database storing clinic and application records.",
+      "Database administrator",
+      "V02, V04, V06; Compose",
+      "Critical",
+      "Critical",
+      "Critical",
+      "Central data store requires accurate, protected and available records."
+    ],
+    [
+      "AST-06",
+      "Database backups",
+      "Supporting information",
+      "SQL backup files used for data recovery.",
+      "Backup administrator",
+      "V06",
+      "Critical",
+      "Critical",
+      "High",
+      "Backups contain sensitive data; integrity and availability are necessary for recovery."
+    ],
+    [
+      "AST-07",
+      "Security event logs",
+      "Supporting information",
+      "Application activity journal and security-relevant events.",
+      "Security administrator",
+      "V05",
+      "High",
+      "Critical",
+      "High",
+      "Logs may contain sensitive metadata and must be trustworthy and accessible for investigations."
+    ],
+    [
+      "AST-08",
+      "Authentication system",
+      "Supporting software",
+      "Login, session and credential verification mechanisms.",
+      "Application administrator",
+      "V03, V04",
+      "High",
+      "Critical",
+      "Critical",
+      "Compromised authentication undermines access control; login availability enables clinic work."
+    ]
+  ],
+  "scope": [
+    [
+      "Organization",
+      "Clinique Nouralya, a fictional clinic"
+    ],
+    [
+      "Project",
+      "Risk-Based Vulnerability Management & Compliance Auditing Platform"
+    ],
+    [
+      "Assessment objective",
+      "Define the risk assessment boundary, identify business and supporting assets, and link the six reported vulnerabilities to affected assets before risk evaluation."
+    ],
+    [
+      "In scope",
+      "The vulnerable clinic web application (front end, API), authentication and authorization, PostgreSQL database, records, backups and application logs."
+    ],
+    [
+      "Environment",
+      "Docker-based isolated academic lab; no public exposure. The supplied Compose file binds the app to localhost. VPN setup is a separate, unverified infrastructure task."
+    ],
+    [
+      "Out of scope",
+      "Real patients or production systems, third-party services, public scanning and the separate GRC application as a target. Full ISO certification is not part of this assessment."
+    ],
+    [
+      "Assessment period",
+      "Pentest reported on 28 December 2026; scope/asset working draft dated 30 December 2026."
+    ],
+    [
+      "Assessment lead",
+      "Safae Sahih (risk analysis)"
+    ],
+    [
+      "Reviewers",
+      "Aya Sersar (GRC/audit), Mossaab Saouti (application context), Yousra Sdiki (pentest evidence); proposed asset owner roles require confirmation."
+    ],
+    [
+      "Reference approach",
+      "ISO/IEC 27005:2022 risk management guidance and ISO/IEC 27001:2022 Annex A context. This step does not verify conformity."
+    ],
+    [
+      "Inputs",
+      "Yousra Sdiki, Penetration Test Report, 28 December 2026; findings_nouralya.csv; img.zip; clinique-nouralya.zip (README and Docker Compose)."
+    ],
+    [
+      "Deliverable status",
+      "Consolidated working draft for group validation; baseline ratings and treatment targets are proposed; actual residual risk remains unassessed."
+    ]
+  ],
+  "mapping": [
+    [
+      "V01",
+      "AST-01",
+      "Direct",
+      "Unauthorized disclosure of another patient’s medical dossier was reported.",
+      "C",
+      "Report §3.3, pp. 6–7"
+    ],
+    [
+      "V01",
+      "AST-04",
+      "Supporting",
+      "Application access-control failure permits unauthorized record access.",
+      "C",
+      "Report §3.3, pp. 6–7"
+    ],
+    [
+      "V02",
+      "AST-04",
+      "Direct",
+      "Injection weakness affects the public application search component.",
+      "C",
+      "Report §3.1, pp. 2–4"
+    ],
+    [
+      "V02",
+      "AST-05",
+      "Direct",
+      "Database query boundary is compromised; account data extraction was reported.",
+      "C",
+      "Report §3.1, pp. 2–4"
+    ],
+    [
+      "V02",
+      "AST-02",
+      "Direct",
+      "User emails, roles and password hashes were reported exposed.",
+      "C",
+      "Report §3.1, pp. 2–4"
+    ],
+    [
+      "V03",
+      "AST-08",
+      "Direct",
+      "Authentication lacks throttling/lockout and MFA, as reported.",
+      "C/I (potential)",
+      "Report §3.4, p. 8"
+    ],
+    [
+      "V03",
+      "AST-02",
+      "Potential",
+      "Account compromise could expose or permit unauthorized changes through the account.",
+      "C/I (potential)",
+      "Report §3.4, p. 8"
+    ],
+    [
+      "V04",
+      "AST-02",
+      "Direct",
+      "Weak password hash protection and offline recovery were reported.",
+      "C",
+      "Report §3.5, p. 9"
+    ],
+    [
+      "V04",
+      "AST-08",
+      "Supporting",
+      "Weak stored credentials undermine authentication trust; account takeover was reported in the chain.",
+      "C/I (potential)",
+      "Report §3.5 and §4, pp. 9, 11"
+    ],
+    [
+      "V04",
+      "AST-05",
+      "Supporting",
+      "The affected password hashes are stored in the database user table.",
+      "C",
+      "Report §3.5, p. 9"
+    ],
+    [
+      "V05",
+      "AST-07",
+      "Direct",
+      "Missing security-relevant events reduce completeness and investigation capability.",
+      "I (completeness)",
+      "Report §3.6, p. 10"
+    ],
+    [
+      "V06",
+      "AST-06",
+      "Direct",
+      "An unauthenticated database backup disclosure was reported.",
+      "C",
+      "Report §3.2, p. 5"
+    ],
+    [
+      "V06",
+      "AST-05",
+      "Supporting",
+      "The exposed backup represents the database contents, not direct database access.",
+      "C",
+      "Report §3.2, p. 5"
+    ],
+    [
+      "V06",
+      "AST-01",
+      "Direct",
+      "Backup reportedly contains patient and clinical data.",
+      "C",
+      "Report §3.2, p. 5"
+    ],
+    [
+      "V06",
+      "AST-02",
+      "Direct",
+      "Backup reportedly contains user records and password hashes.",
+      "C",
+      "Report §3.2 and §3.5, pp. 5, 9"
+    ],
+    [
+      "V06",
+      "AST-03",
+      "Direct",
+      "Consultation records are included; booking data exposure is not separately verified.",
+      "C",
+      "Report §3.2, p. 5; CSV V06"
+    ]
+  ],
+  "findings": [
+    {
+      "id": "V01",
+      "title": "Insecure Direct Object Reference on patient dossier",
+      "component": "web/espace",
+      "endpoint": "GET /espace/dossiers/{id}",
+      "cwe": "CWE-639",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "cvss_score": "8.1",
+      "severity": "High",
+      "evidence_file": "img/idor_dossier20.png;img/idor_dossier22.png;img/idor_dossier1.png",
+      "control_primary": "A.8.3",
+      "control_secondary": "A.5.34",
+      "mapping_justification": "Any authenticated patient can view any other patient's full medical dossier by changing the numeric ID in the URL; ownership of the record is never verified server-side.",
+      "status": "Confirmed"
+    },
+    {
+      "id": "V02",
+      "title": "SQL injection in doctor search",
+      "component": "api/public",
+      "endpoint": "GET /api/public/doctors?q=",
+      "cwe": "CWE-89",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:L",
+      "cvss_score": "9.8",
+      "severity": "Critical",
+      "evidence_file": "img/sqli_or1equal1.png;img/sqli_orderby8.png",
+      "control_primary": "A.8.28",
+      "control_secondary": "A.8.26",
+      "mapping_justification": "User input is concatenated unsanitized into the SQL query, allowing boolean-based bypass and full UNION-based extraction of the users table (emails, password hashes, roles) without authentication.",
+      "status": "Confirmed"
+    },
+    {
+      "id": "V03",
+      "title": "No rate limiting lockout or MFA on login",
+      "component": "server/auth",
+      "endpoint": "POST /login",
+      "cwe": "CWE-307",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N",
+      "cvss_score": "7.5",
+      "severity": "High",
+      "evidence_file": "img/login_page.png;img/journal_2.png",
+      "control_primary": "A.8.5",
+      "control_secondary": "A.5.17",
+      "mapping_justification": "The login form accepts unlimited password attempts with no lockout, delay, or MFA option, and failed attempts are not even recorded (see V05), making brute-force or credential-stuffing undetectable.",
+      "status": "Confirmed"
+    },
+    {
+      "id": "V04",
+      "title": "Unsalted MD5 password hashing",
+      "component": "server/users table",
+      "endpoint": "N/A (data at rest)",
+      "cwe": "CWE-916",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:N",
+      "cvss_score": "7.2",
+      "severity": "High",
+      "evidence_file": "",
+      "control_primary": "A.8.24",
+      "control_secondary": "A.5.17",
+      "mapping_justification": "Password hashes recovered from the exposed backup (V06) are unsalted MD5; identical hashes repeat across unrelated accounts (e.g. all 8 doctor accounts share one hash), and all were cracked instantly offline with a standard wordlist.",
+      "status": "Confirmed"
+    },
+    {
+      "id": "V05",
+      "title": "Incomplete security event logging",
+      "component": "server/audit",
+      "endpoint": "N/A (log coverage)",
+      "cwe": "CWE-778",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:N",
+      "cvss_score": "4.3",
+      "severity": "Medium",
+      "evidence_file": "img/journal_1.png;img/journal_2.png",
+      "control_primary": "A.8.15",
+      "control_secondary": "A.8.16",
+      "mapping_justification": "The application journal records successful logins/logouts and record views, but failed login attempts, SQL injection requests, and the unauthenticated backup download left no trace at all.",
+      "status": "Confirmed"
+    },
+    {
+      "id": "V06",
+      "title": "Unauthenticated database backup exposure",
+      "component": "server/backup",
+      "endpoint": "GET /backup/backup.sql",
+      "cwe": "CWE-306",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "cvss_score": "7.5",
+      "severity": "Critical",
+      "evidence_file": "img/admin_sauvegarde.png",
+      "control_primary": "A.8.13",
+      "control_secondary": "A.5.34",
+      "mapping_justification": "A path disclosed via robots.txt serves the full, current database backup (users, patients, consultations) as a plain SQL file with no authentication required.",
+      "status": "Confirmed"
+    }
+  ],
+  "fields": [
+    "id",
+    "title",
+    "component",
+    "endpoint",
+    "cwe",
+    "cvss_vector",
+    "cvss_score",
+    "severity",
+    "evidence_file",
+    "control_primary",
+    "control_secondary",
+    "mapping_justification",
+    "status"
+  ],
+  "scales": [
+    [
+      1,
+      "Rare",
+      "Exceptional access or several effective barriers; no repeat expected in the assessment context.",
+      "Negligible",
+      "Minor inconvenience, no meaningful confidential-data loss or service impact."
+    ],
+    [
+      2,
+      "Unlikely",
+      "Limited opportunity and effective barriers; recurrence is plausible but uncommon.",
+      "Minor",
+      "Local impact; short disruption or limited recoverable data issue."
+    ],
+    [
+      3,
+      "Possible",
+      "Credible opportunity; some prerequisites or controls limit occurrence.",
+      "Moderate",
+      "Noticeable service or information impact requiring coordinated recovery."
+    ],
+    [
+      4,
+      "Likely",
+      "Accessible attack path or insufficient controls; realistic recurrence.",
+      "Major",
+      "Serious disruption, account compromise or significant confidentiality/integrity loss."
+    ],
+    [
+      5,
+      "Almost certain",
+      "A repeatable, broadly accessible weakness was demonstrated with no effective barrier in the lab.",
+      "Severe",
+      "Large exposure of sensitive clinic information, widespread compromise or severe continuity impact."
+    ]
+  ],
+  "bands": [
+    [
+      1,
+      4,
+      "Low",
+      "Monitor; accept only with documented owner decision."
+    ],
+    [
+      5,
+      9,
+      "Medium",
+      "Review with owner and define treatment or documented acceptance."
+    ],
+    [
+      10,
+      16,
+      "High",
+      "Treatment required; keep open until verified and within tolerance."
+    ],
+    [
+      17,
+      25,
+      "Critical",
+      "Urgent treatment; no acceptance of the current rating under the proposed policy."
+    ]
+  ],
+  "risks": [
+    [
+      "R01",
+      "V01",
+      "Unauthorized disclosure of medical records",
+      "AST-01, AST-04",
+      "Authenticated patient or compromised patient account",
+      "An authenticated user accesses another patient’s dossier because record ownership is not checked.",
+      "Exposure of confidential medical information; loss of trust.",
+      "Authentication exists; object-level authorization was not effective in the reported test.",
+      4,
+      5,
+      "L4: accessible to authenticated users. I5: highly sensitive records and potential broad exposure.",
+      "Clinical service lead"
+    ],
+    [
+      "R02",
+      "V02",
+      "Database information disclosure via injection",
+      "AST-02, AST-04, AST-05",
+      "Unauthenticated external user within the authorized lab",
+      "Unsafe doctor-search query handling permits unauthorized database queries.",
+      "Exposure of account information; possible downstream account compromise and data impact.",
+      "No effective query parameterization for the tested search path was reported.",
+      5,
+      5,
+      "L5: repeatable unauthenticated finding. I5: exposure of account data and potential chain impact.",
+      "Application owner"
+    ],
+    [
+      "R03",
+      "V03",
+      "Unauthorized account access through weak login defenses",
+      "AST-02, AST-08",
+      "Unauthorized user attempting repeated logins",
+      "Insufficient throttling and authentication safeguards increase the chance of account compromise.",
+      "Unauthorized access to patient or staff functions and possible data disclosure or change.",
+      "Password login exists; no rate limiting, lockout or MFA reported.",
+      4,
+      4,
+      "L4: accessible login with inadequate barriers. I4: potential compromise of an account; broader impact depends on role.",
+      "Application administrator"
+    ],
+    [
+      "R04",
+      "V04",
+      "Account compromise from weak password storage",
+      "AST-02, AST-05, AST-08",
+      "User with access to exposed credential hashes",
+      "Unsalted weak hashes permit recovery of credentials after database or backup exposure.",
+      "Unauthorized access to privileged accounts and exposure or misuse of clinic functions.",
+      "Passwords are hashed, but weak unsalted storage and recovery were reported.",
+      4,
+      5,
+      "L4: hash exposure and recovery reported; access to hashes is a prerequisite. I5: privileged account compromise is possible in the reported chain.",
+      "Application administrator"
+    ],
+    [
+      "R05",
+      "V05",
+      "Delayed detection and investigation of security incidents",
+      "AST-07",
+      "Malicious or unauthorized activity that is not recorded",
+      "Security-relevant failures and requests are missing from the activity journal.",
+      "Incidents may go undetected or lack trustworthy evidence for investigation.",
+      "Journal records some normal activity but misses reported security-relevant events.",
+      4,
+      4,
+      "L4: repeated missing event records were observed. I4: delayed detection and impaired investigation may amplify other incidents.",
+      "Security administrator"
+    ],
+    [
+      "R06",
+      "V06",
+      "Unauthorized disclosure of database backups",
+      "AST-01, AST-02, AST-03, AST-05, AST-06",
+      "Unauthenticated user within the authorized lab",
+      "A database backup is accessible without authorization.",
+      "Exposure of patient, account and consultation information; possible account compromise.",
+      "Backup exists; access restriction was not effective on the reported path.",
+      5,
+      5,
+      "L5: repeatable unauthenticated access. I5: backup aggregates sensitive clinic information.",
+      "Backup administrator"
+    ]
+  ],
+  "treatment": [
+    [
+      "ACT-01",
+      "R01",
+      "V01",
+      "Reduce",
+      "Enforce server-side record ownership/role authorization for every patient record request.",
+      "Mossaab (technical implementation)",
+      "Backlog after V02/V06; confirm deadline",
+      "An authorized user can read their own record; another patient’s record is denied. Keep positive and negative evidence.",
+      1,
+      5,
+      "Backlog"
+    ],
+    [
+      "ACT-02",
+      "R02",
+      "V02",
+      "Reduce",
+      "Replace unsafe database queries with parameterized queries and validate input; review database privileges.",
+      "Mossaab (technical implementation)",
+      "Priority 1; proposed D5",
+      "Search works for normal input; unauthorized query behavior is rejected and no extra account records are returned.",
+      1,
+      5,
+      "Priority retest"
+    ],
+    [
+      "ACT-03",
+      "R03",
+      "V03",
+      "Reduce",
+      "Apply rate limiting and progressive throttling, record failed login attempts and consider MFA for privileged access.",
+      "Mossaab (technical implementation)",
+      "Backlog; confirm deadline",
+      "Repeated failed attempts trigger the approved limit or delay; normal successful login still works and failed attempts are logged.",
+      2,
+      4,
+      "Backlog"
+    ],
+    [
+      "ACT-04",
+      "R04",
+      "V04",
+      "Reduce",
+      "Migrate password storage to Argon2id or bcrypt with unique salts and reset compromised or shared test credentials.",
+      "Mossaab (technical implementation)",
+      "Backlog; confirm deadline",
+      "Code/configuration and new synthetic account records demonstrate an approved password hashing method; no legacy weak hashes remain in the test dataset.",
+      1,
+      5,
+      "Backlog"
+    ],
+    [
+      "ACT-05",
+      "R05",
+      "V05",
+      "Reduce",
+      "Record security-relevant authentication, authorization and backup events without storing sensitive values; restrict log access.",
+      "Mossaab (technical implementation)",
+      "Backlog; confirm deadline",
+      "Generate agreed safe test events and verify complete, timestamped entries available to an authorized reviewer.",
+      2,
+      4,
+      "Backlog"
+    ],
+    [
+      "ACT-06",
+      "R06",
+      "V06",
+      "Reduce",
+      "Move backups outside the public web root and require explicit authorization for any backup access.",
+      "Mossaab (technical implementation)",
+      "Priority 2; proposed D5",
+      "Unauthenticated/non-authorized access to backup is denied; approved administrator backup workflow still works.",
+      1,
+      5,
+      "Priority retest"
+    ]
+  ],
+  "audit": [
+    [
+      "AUD-01",
+      "A.8.3",
+      "Information access restriction",
+      "V01; R01",
+      "Verify server-side authorization for record access.",
+      "§3.3, pp. 6–7; record access screenshots",
+      "Gap indicated",
+      "Mossaab provides code and configuration evidence; Aya reviews authorization test; Safae assesses related risk.",
+      "ACT-01"
+    ],
+    [
+      "AUD-02",
+      "A.5.34",
+      "Privacy and protection of PII",
+      "V01, V06; R01, R06",
+      "Verify safeguards for sensitive fictional data access and backup exposure.",
+      "§3.3 and §3.2; record and backup evidence",
+      "Gap indicated",
+      "Aya reviews data access, backup safeguards and scope; check wider privacy process separately.",
+      "ACT-01, ACT-06"
+    ],
+    [
+      "AUD-03",
+      "A.8.28",
+      "Secure coding",
+      "V02; R02",
+      "Review query construction for safe parameter binding and input handling.",
+      "§3.1, pp. 2–4; search screenshots",
+      "Gap indicated",
+      "Mossaab provides code evidence; Aya/Safae review the affected component and retest.",
+      "ACT-02"
+    ],
+    [
+      "AUD-04",
+      "A.8.26",
+      "Application security requirements",
+      "V02; R02",
+      "Check whether input-handling requirements are defined and verified for the affected search feature.",
+      "§3.1, pp. 2–4; requirement document not supplied",
+      "Gap indicated; requirement evidence missing",
+      "Request application requirements and test acceptance criteria from Mossaab; Aya validates.",
+      "ACT-02"
+    ],
+    [
+      "AUD-05",
+      "A.8.5",
+      "Secure authentication",
+      "V03; R03",
+      "Assess protection against repeated login attempts and authentication controls.",
+      "§3.4, p. 8; login and journal evidence",
+      "Gap indicated",
+      "Review authentication settings and safe verification results; assess MFA applicability.",
+      "ACT-03"
+    ],
+    [
+      "AUD-06",
+      "A.5.17",
+      "Authentication information",
+      "V03, V04; R03, R04",
+      "Assess handling, storage and protection of authentication information.",
+      "§3.4 and §3.5, pp. 8–9",
+      "Gap indicated",
+      "Review password protection and account lifecycle/handling; no complete policy was supplied.",
+      "ACT-03, ACT-04"
+    ],
+    [
+      "AUD-07",
+      "A.8.24",
+      "Use of cryptography",
+      "V04; R04",
+      "Check suitability of password-hashing protection; review related cryptographic criteria.",
+      "§3.5, p. 9; written evidence, no screenshot filename",
+      "Gap indicated",
+      "Obtain code/configuration and synthetic account verification; review only scoped criterion.",
+      "ACT-04"
+    ],
+    [
+      "AUD-08",
+      "A.8.15",
+      "Logging",
+      "V05; R05",
+      "Check coverage, protection and availability of relevant security event logs.",
+      "§3.6, p. 10; journal screenshots",
+      "Gap indicated",
+      "Obtain logging configuration and evidence of agreed expected events; assess completeness.",
+      "ACT-05"
+    ],
+    [
+      "AUD-09",
+      "A.8.16",
+      "Monitoring activities",
+      "V05; R05",
+      "Check the ability to detect and review suspicious application activity.",
+      "§3.6, p. 10; journal screenshots",
+      "Gap indicated; monitoring evidence missing",
+      "Request monitoring rule/process and review evidence; log gap alone does not determine all monitoring effectiveness.",
+      "ACT-05"
+    ],
+    [
+      "AUD-10",
+      "A.8.13",
+      "Information backup",
+      "V06; R06",
+      "Check backup access restrictions and protections in the scoped application.",
+      "§3.2, p. 5; backup screenshot",
+      "Gap indicated",
+      "Review backup storage/access controls; verify backup and restoration practices separately.",
+      "ACT-06"
+    ]
+  ],
+  "platform": [
+    [
+      "Asset inventory",
+      "Asset ID, name, type, owner role, C/I/A, review status",
+      "Create, edit and view records; stable unique IDs.",
+      "Safae",
+      "8 initial assets"
+    ],
+    [
+      "Findings import",
+      "Finding ID, title, component, endpoint, CWE, vector, score, severity, evidence, controls, status",
+      "Import CSV; reject duplicate/invalid IDs; preserve original values and review state.",
+      "Safae",
+      "6 findings from supplied CSV"
+    ],
+    [
+      "Risk register",
+      "Risk ID, finding ID, assets, threat, scenario, impact, controls, L, I, owner, decision",
+      "Calculate L × I, severity band and acceptance guidance; edit ratings.",
+      "Safae",
+      "6 baseline risk scenarios"
+    ],
+    [
+      "Control assessment",
+      "Control ID, related findings/risks, criterion, evidence, review, conclusion",
+      "Show selected controls and gaps; reviewer records a supported conclusion.",
+      "Aya",
+      "10 selected control areas"
+    ],
+    [
+      "Treatment tracker",
+      "Action ID, risk ID, strategy, owner, due, status, target rating, criteria",
+      "Track actions and status; preserve initial values and audit trail.",
+      "Safae + Aya",
+      "6 proposed actions"
+    ],
+    [
+      "Verification / residual",
+      "Risk ID, test result, version/date, evidence, revised L/I, independent review, owner decision",
+      "No verified score until evidence, implementation, passing retest and approval are recorded.",
+      "Yousra + Safae/Aya",
+      "2 priority retests; 4 backlog"
+    ],
+    [
+      "Dashboard",
+      "Risk levels, action status, retest status, selected-control review status",
+      "Summarize live record counts; filter by risk/action; show missing evidence distinctly.",
+      "Safae",
+      "Initial and residual views separated"
+    ]
+  ],
+  "platform_tests": [
+    [
+      "TEST-01",
+      "Import six valid original records; re-import duplicates without duplicating IDs.",
+      "6 unique rows; duplicate handling visible."
+    ],
+    [
+      "TEST-02",
+      "Enter L=5 and I=5; then clear L or enter a value outside 1–5.",
+      "25 Critical; invalid or missing rating gives no score."
+    ],
+    [
+      "TEST-03",
+      "Open a risk record and inspect related finding, affected assets, control and action.",
+      "All linked IDs resolve to the correct records."
+    ],
+    [
+      "TEST-04",
+      "Record implementation without retest or evidence.",
+      "Residual risk stays unverified; action/risk remains open."
+    ],
+    [
+      "TEST-05",
+      "Record passing retest, version/date, evidence, valid L/I and independent approval.",
+      "Verified residual score appears; risk acceptance still needs owner decision."
+    ],
+    [
+      "TEST-06",
+      "Set an above-tolerance residual rating or failed retest.",
+      "Risk remains open, requiring further treatment or verification."
+    ]
+  ],
+  "cvss_checks": [
+    [
+      "V01",
+      6.5,
+      "Medium",
+      "Score / vector mismatch",
+      "Validate metric choices against evidence; do not overwrite original."
+    ],
+    [
+      "V02",
+      9.4,
+      "Critical",
+      "Score / vector mismatch",
+      "Validate metric choices against evidence; do not overwrite original."
+    ],
+    [
+      "V03",
+      0.0,
+      "None",
+      "Score / vector mismatch",
+      "All CIA impact metrics are None; review impact vector and evidence."
+    ],
+    [
+      "V04",
+      6.5,
+      "Medium",
+      "Score / vector mismatch",
+      "Validate metric choices against evidence; do not overwrite original."
+    ],
+    [
+      "V05",
+      0.0,
+      "None",
+      "Score / vector mismatch",
+      "All CIA impact metrics are None; review impact vector and evidence."
+    ],
+    [
+      "V06",
+      7.5,
+      "High",
+      "Severity label mismatch",
+      "7.5 is High in CVSS v3.1, while business risk can still be Critical."
+    ]
+  ],
+  "overview_steps": [
+    [
+      "1",
+      "Scope and assets",
+      "Scope; Assets; Finding Mapping",
+      "8 assets, 16 relationships drafted; validate owners and CIA needs."
+    ],
+    [
+      "2",
+      "Risk assessment methodology",
+      "Method",
+      "5×5 matrix and acceptance bands proposed; confirm with team."
+    ],
+    [
+      "3",
+      "Vulnerability analysis",
+      "Finding Review; Findings Source",
+      "6 reported findings retained; score/vector checks need Yousra’s review."
+    ],
+    [
+      "4",
+      "Risk identification",
+      "Risk Register",
+      "6 risk scenarios link threats, weaknesses, assets and consequences."
+    ],
+    [
+      "5",
+      "Risk evaluation",
+      "Risk Register; Overview",
+      "Baseline ratings proposed and calculated; they are not CVSS scores."
+    ],
+    [
+      "6",
+      "Risk treatment and audit",
+      "Treatment; Control Review",
+      "6 proposed actions; 10 selected control areas require evidence and review."
+    ],
+    [
+      "7",
+      "GRC platform design",
+      "Platform Design",
+      "Data model and acceptance tests prepared; implementation not yet performed."
+    ],
+    [
+      "8",
+      "Residual risk assessment",
+      "Retest and Residual",
+      "Targets are estimates; actual residual ratings await remediations and verification."
+    ]
+  ]
+}

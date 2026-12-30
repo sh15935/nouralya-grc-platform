@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge with context %}
+{% block content %}
+<div class="page-heading"><div><h1>Assessment methodology</h1><p>Risk assessment approach, informed by ISO/IEC 27005:2022.</p></div></div>
+<div class="notice">The 5 × 5 thresholds and acceptance policy are proposed for this assessment, not prescribed by ISO. Confirm with risk owners before use.</div>
+<section class="card panel"><h2>Scope and context</h2><dl class="detail-grid">{% for label,value in data.scope %}<div class="wide"><dt>{{ label }}</dt><dd>{{ value|role_text }}</dd></div>{% endfor %}</dl></section>
+<section class="card panel related"><h2>Likelihood and impact criteria</h2><div class="table-scroll"><table><thead><tr><th>Rating</th><th>Likelihood</th><th>Impact</th></tr></thead><tbody>{% for s in data.scales %}<tr><td>{{ s[0] }}</td><td><strong>{{ s[1] }}</strong><small>{{ s[2] }}</small></td><td><strong>{{ s[3] }}</strong><small>{{ s[4] }}</small></td></tr>{% endfor %}</tbody></table></div></section>
+<section class="card panel related"><h2>Risk bands and decision guidance</h2><div class="table-scroll"><table><thead><tr><th>Score range</th><th>Level</th><th>Guidance</th></tr></thead><tbody>{% for b in data.bands %}<tr><td>{{ b[0] }}–{{ b[1] }}</td><td>{{ badge(b[2]) }}</td><td>{{ b[3] }}</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="card panel related"><h2>Source material</h2><ul class="sources"><li>Penetration Test Report – Clinique Nouralya, 28 December 2026, and findings_nouralya.csv.</li><li>GRC risk assessment workpapers and register, 30 December 2026.</li><li>ISO/IEC 27001:2022 Annex A — selected control areas only.</li><li>ISO/IEC 27005:2022 risk management guidance.</li><li><a href="https://www.first.org/cvss/v3.1/specification-document" target="_blank" rel="noopener noreferrer">FIRST CVSS v3.1 Specification</a> — supplied vector consistency check.</li></ul></section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge,baseline with context %}
+{% block content %}
+{% set descriptions={'assets':'Business information, supporting technology and CIA requirements.','findings':'Original pentest evidence and independent CVSS consistency checks.','risks':'Baseline likelihood, impact, business scenarios and risk ownership.','controls':'Selected ISO/IEC 27001:2022 Annex A control areas; not a full Statement of Applicability.','audit':'Evidence-based assessment of selected security control criteria.', 'evidence':'Source references, reviewed versions, limitations and linked audit workpapers.','treatments':'Corrective actions, owners, target risk and implementation progress.','verification':'Verification evidence, independently reviewed residual ratings and risk owner decisions.'} %}
+<div class="page-heading"><div><h1>{{ title }}</h1><p>{{ descriptions[module] }}</p></div><div class="actions"><a class="button secondary" href="{{ url_for('export',module=module) }}">↓ Export CSV</a>{% if module=='findings' %}<a class="button primary" href="{{ url_for('import_findings') }}">↑ Import findings</a>{% elif module!='verification' %}<a class="button primary" href="{{ url_for('edit',module=module) }}">+ Add {{ {'assets':'asset','risks':'risk','controls':'control','audit':'criterion','evidence':'evidence','treatments':'action'}[module] }}</a>{% endif %}</div></div>
+{% if module=='findings' %}<div class="notice blue-notice">Source CVSS scores and severity labels are preserved. The vector check is mathematical, not a replacement rating; review with the pentester.</div>{% elif module=='audit' %}<div class="notice">Initial gaps concern selected control criteria only and require independent review. Source observations do not overwrite reviewed conclusions. <a href="{{ url_for('audit_resources') }}">View original audit documents →</a></div>{% elif module=='evidence' %}<div class="notice">Evidence entries are references, not uploaded secret material. Original evidence references and version notes are preserved; add a new record for new evidence.</div>{% elif module=='verification' %}<div class="notice">Targets are conditional estimates. A verified residual score requires a passing retest, version/date, implementation evidence, actual ratings and independent approval.</div>{% endif %}
+<div class="card">
+<form method="get" class="toolbar"><input type="search" name="q" placeholder="Search {{ title|lower }}…" value="{{ q|role_text }}" aria-label="Search records">{% if module=='risks' %}<select name="level" aria-label="Risk level"><option value="">All risk levels</option>{% for l in levels %}<option {{ 'selected' if filt==l }}>{{ l }}</option>{% endfor %}<option {{ 'selected' if filt=='Not assessed' }}>Not assessed</option></select>{% endif %}<button class="button secondary">Filter</button>{% if q or filt %}<a href="{{ url_for('listing',module=module) }}">Clear</a>{% endif %}<span class="record-count">{{ data|length }} records</span></form>
+<div class="table-scroll"><table class="data-table">
+<thead><tr>
+{% set headers={
+'assets':['Asset','Type / owner','Confidentiality','Integrity','Availability','Review'],
+'findings':['Finding','Reported CVSS','Vector check','Assets / controls','Review'],
+'risks':['Risk','Finding / assets','Likelihood','Impact','Baseline','Review'],
+'controls':['Annex A control','Control area','Findings','Audit criteria'],
+'audit':['Audit criterion','Control','Initial assessment','Reviewed conclusion','Reviewer / evidence'],
+'evidence':['Evidence','Finding','Reference / version','Linked audit workpapers','Source'],
+'treatments':['Action','Risk / baseline','Target','Owner / timing','Status'],
+'verification':['Action / risk','Baseline','Target','Retest','Actual residual','Closure']} %}
+{% for h in headers[module] %}<th>{{ h }}</th>{% endfor %}<th> </th>
+</tr></thead><tbody>
+{% for r in data %}
+<tr>
+{% if module=='assets' %}
+<td><a class="record-link" href="{{ url_for('detail',module=module,rid=r.id) }}">{{ r.id }}</a><div class="table-title">{{ (r.name)|role_text }}</div></td><td>{{ r.type }}<small>{{ (r.owner or 'Unassigned')|role_text }}</small></td><td>{{ badge(r.confidentiality) }}</td><td>{{ badge(r.integrity) }}</td><td>{{ badge(r.availability) }}</td><td>{{ badge(r.review_status) }}</td>
+{% elif module=='findings' %}
+<td><a class="record-link" href="{{ url_for('detail',module=module,rid=r.id) }}">{{ r.id }}</a><div class="table-title">{{ (r.title)|role_text }}</div><small>{{ (r.component)|role_text }} · {{ r.cwe }}</small></td><td><strong>{{ r.cvss_score }}</strong> {{ badge(r.severity) }}</td><td>{% if r.vector_score is not none %}<strong>{{ r.vector_score }}</strong> {{ badge(r.vector_severity) }}{% else %}—{% endif %}<small>{{ (r.review_issue)|role_text }}</small></td><td>{{ r.asset_ids or 'Unmapped' }}<small>{{ r.control_ids or 'Unmapped' }}</small></td><td>{{ badge(r.review_status) }}</td>
+{% elif module=='risks' %}
+<td><a class="record-link" href="{{ url_for('detail',module=module,rid=r.id) }}">{{ r.id }}</a><div class="table-title">{{ (r.title)|role_text }}</div><small>{{ (r.owner or 'Unassigned')|role_text }}</small></td><td><a href="{{ url_for('detail',module='findings',rid=r.finding_id) }}">{{ r.finding_id }}</a><small>{{ r.asset_ids or 'Unmapped' }}</small></td><td>{{ r.likelihood if r.likelihood is not none else '—' }}</td><td>{{ r.impact if r.impact is not none else '—' }}</td><td>{{ baseline(r.likelihood,r.impact) }}</td><td>{{ badge(r.review_status) }}</td>
+{% elif module=='controls' %}
+<td><a class="record-link" href="{{ url_for('detail',module=module,rid=r.id) }}">{{ r.id }}</a></td><td class="table-title">{{ (r.name)|role_text }}</td><td>{{ r.finding_ids or 'Unmapped' }}</td><td>{{ r.audit_ids or 'Not assessed' }}</td>
+{% elif module=='audit' %}
+<td><a class="record-link" href="{{ url_for('detail',module=module,rid=r.id) }}">{{ r.id }}</a><div class="table-title">{{ (r.criterion)|role_text }}</div><small>{% if r.source_assessment_id %}Source {{ r.source_assessment_id }}{% if r.source_gap_id %} · {{ r.source_gap_id }}{% endif %}{% endif %}</small></td><td><a href="{{ url_for('detail',module='controls',rid=r.control_id) }}">{{ r.control_id }}</a><small>{{ (r.control_name)|role_text }}</small></td><td>{{ badge(r.source_status or 'No source assessment') }}</td><td>{{ badge(r.conclusion) }}</td><td>{{ (r.auditor or 'Not assigned')|role_text }}<small>{{ r.evidence_ids or 'No linked evidence' }}</small></td>
+{% elif module=='evidence' %}
+<td><a class="record-link" href="{{ url_for('detail',module=module,rid=r.id) }}">{{ r.id }}</a><div class="table-title">{{ (r.evidence_type)|role_text }}</div></td><td><a href="{{ url_for('detail',module='findings',rid=r.finding_id) }}">{{ r.finding_id }}</a><small>{{ (r.finding_title)|role_text }}</small></td><td>{{ (r.reference)|role_text }}<small>{{ (r.version or 'Version pending')|role_text }}</small></td><td>{{ r.audit_ids or 'Not linked' }}</td><td>{{ (r.source_author)|role_text }}</td>
+{% elif module=='treatments' %}
+<td><a class="record-link" href="{{ url_for('detail',module=module,rid=r.id) }}">{{ r.id }}</a><div class="table-title">{{ (r.corrective_action)|role_text }}</div><small>{{ r.priority }}</small></td><td><a href="{{ url_for('detail',module='risks',rid=r.risk_id) }}">{{ r.risk_id }}</a><div>{{ baseline(r.likelihood,r.impact) }}</div></td><td>{{ baseline(r.target_likelihood,r.target_impact) }}</td><td>{{ (r.owner or 'Unassigned')|role_text }}<small>{{ (r.deadline or 'No deadline')|role_text }}</small></td><td>{{ badge(r.status) }}</td>
+{% elif module=='verification' %}
+<td><a class="record-link" href="{{ url_for('detail',module='treatments',rid=r.action_id) }}">{{ r.action_id }}</a><div class="table-title">{{ r.risk_id }} · {{ (r.risk_title)|role_text }}</div><small>{{ r.priority }}</small></td><td>{{ baseline(r.likelihood,r.impact) }}</td><td>{{ baseline(r.target_likelihood,r.target_impact) }}</td><td>{{ badge(r.result) }}</td><td>{% set s=residual(r) %}{% if s is not none %}<strong>{{ s }}</strong> {{ badge(level(s)) }}{% else %}{{ badge('Not assessed') }}{% endif %}</td><td>{{ closure(r) }}</td>
+{% endif %}
+<td><a class="open-link" href="{{ url_for('detail',module=module,rid=r.id) }}">Open →</a></td></tr>
+{% else %}<tr><td colspan="{{ headers[module]|length+1 }}" class="empty">No matching records.</td></tr>{% endfor %}
+</tbody></table></div>
+</div>
+{% endblock %}

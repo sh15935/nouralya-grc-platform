@@ -1,0 +1,74 @@
+{
+ "ASS-01": {
+   "criterion":"Medical records are accessible only to users authorized to access the requested record.",
+   "observed":"The baseline patient branch lacks a record-ownership check. The reported pentest demonstrates access to another patient's record.",
+   "followup":"Review server-side ownership checks and clinician permissions against the deployed version.",
+   "recommendation":"Enforce server-side object-level authorization and prevent patients accessing other patients' records.",
+   "retest":"A patient can read their own record; another patient's record is denied; authorized clinician access remains functional."
+ },
+ "ASS-02": {
+   "criterion":"External inputs cannot change the structure of a SQL query.",
+   "observed":"The baseline doctor-search feature constructs a query from user input without parameter binding. The pentest report describes unauthorized data extraction.",
+   "followup":"Review query construction, input validation and regression tests.",
+   "recommendation":"Replace string concatenation with parameterized queries, validate inputs and add regression tests.",
+   "retest":"Normal search remains functional; test inputs are treated as data; no unauthorized account records are returned."
+ },
+ "ASS-03": {
+   "criterion":"Repeated login attempts are limited by a defined rule and sensitive access is appropriately strengthened.",
+   "observed":"The reviewed baseline login code lacks attempt limiting, lockout and a second factor.",
+   "followup":"Review authentication policy, proportionate throttling or lockout and strengthened administrator authentication.",
+   "recommendation":"Implement rate limiting and proportionate delays or lockout; assess administrator MFA and log failed attempts.",
+   "retest":"Repeated attempts are limited; legitimate account recovery works; administrator MFA is demonstrated if selected."
+ },
+ "ASS-04": {
+   "criterion":"Passwords use an appropriate password derivation mechanism, unique salts and documented cost parameters.",
+   "observed":"The baseline source generates unsalted MD5 hashes. Yousra's report documents recovery of test passwords.",
+   "followup":"Review password derivation, cost settings, migration and reset procedures; do not include secret values in evidence.",
+   "recommendation":"Migrate to an appropriate modern password hashing scheme with unique salts and documented cost; plan migration and resets.",
+   "retest":"Code and storage checks demonstrate a modern scheme with distinct salts; authentication and migration work; evidence contains no secret values."
+ },
+ "ASS-05": {
+   "criterion":"Relevant security events are logged; log access is restricted and retention is defined.",
+   "observed":"Failed authentication and some administrative operations are missing from the reviewed logging paths; the report describes insufficient coverage.",
+   "followup":"Review coverage, log access permissions, time information and retention requirements.",
+   "recommendation":"Log failures, administrative changes and relevant security events without secrets; restrict access and define retention.",
+   "retest":"Expected simulated events appear with timestamps and types; access is restricted and no secret values are logged."
+ },
+ "ASS-06": {
+   "criterion":"Backups are accessible only to authorized users and their protection is demonstrated.",
+   "observed":"The baseline creates a backup beneath a publicly served directory; the pentest report describes access without authentication.",
+   "followup":"Review storage location, access control, protection at rest and an authorized restoration test.",
+   "recommendation":"Move backups outside public content, enforce explicit access control, protect stored data, remove exposed copies and test restoration.",
+   "retest":"Unauthorized access is denied; authorized access and controlled restoration work; backup protection is documented."
+ },
+ "ASS-07": {
+   "criterion":"Personal information is protected in line with identified applicable requirements.",
+   "observed":"Additional evaluation needed: assess policies, applicable requirements and access; no overall legal conclusion.",
+   "followup":"Request privacy requirements, policies, access controls and applicable record handling evidence."
+ },
+ "ASS-08": {
+   "criterion":"Relevant application security requirements are defined and validated before acceptance.",
+   "observed":"Additional evaluation needed: request approved specifications and security acceptance criteria.",
+   "followup":"Request documented application security requirements, review and acceptance evidence."
+ },
+ "ASS-09": {
+   "criterion":"Authentication information is governed and protected against disclosure and misuse.",
+   "observed":"Additional evaluation needed: examine policy, lifecycle, reset, storage and responsibilities.",
+   "followup":"Request authentication information policy, lifecycle, password reset and storage evidence."
+ },
+ "ASS-10": {
+   "criterion":"Relevant events are monitored and subject to an appropriate response.",
+   "observed":"Additional evaluation needed: request detection rules, alert evidence and response procedure.",
+   "followup":"Request monitoring rules, alert examples and the response process."
+ },
+ "ASS-11": {
+   "criterion":"Vulnerabilities are recorded, evaluated, assigned and tracked through validation.",
+   "observed":"Additional evaluation needed: review risk and vulnerability records, prioritization, owners and treatment history.",
+   "followup":"Request evidence of the vulnerability management process and linked remediation history."
+ },
+ "ASS-12": {
+   "criterion":"Security tests and retest criteria are documented and verified.",
+   "observed":"Additional evaluation needed: review test plans, tested versions, results and retests.",
+   "followup":"Request test plan, baseline version, report and independently verified retest records."
+ }
+}

@@ -1,0 +1,13 @@
+﻿finding_id,control_id,relation,rationale,risk_id,evidence_ids
+V01,A.8.3,Principal,Any authenticated patient can view any other patient's full medical dossier by changing the numeric ID in the URL; ownership of the record is never verified server-side.,,EV-01-P;EV-01-C
+V01,A.5.34,Secondaire,Lien potentiel : Vie privée et protection des données personnelles. Vérifier les critères complémentaires avant conclusion.,,EV-01-P;EV-01-C
+V02,A.8.28,Principal,"User input is concatenated unsanitized into the SQL query, allowing boolean-based bypass and full UNION-based extraction of the users table (emails, password hashes, roles) without authentication.",,EV-02-P;EV-02-C
+V02,A.8.26,Secondaire,Lien potentiel : Exigences de sécurité des applications. Vérifier les critères complémentaires avant conclusion.,,EV-02-P;EV-02-C
+V03,A.8.5,Principal,"The login form accepts unlimited password attempts with no lockout, delay, or MFA option, and failed attempts are not even recorded (see V05), making brute-force or credential-stuffing undetectable.",,EV-03-P;EV-03-C
+V03,A.5.17,Secondaire,Lien potentiel : Informations d’authentification. Vérifier les critères complémentaires avant conclusion.,,EV-03-P;EV-03-C
+V04,A.8.24,Principal,"Password hashes recovered from the exposed backup (V06) are unsalted MD5; identical hashes repeat across unrelated accounts (e.g. all 8 doctor accounts share one hash), and all were cracked instantly offline with a standard wordlist.",,EV-04-P;EV-04-C
+V04,A.5.17,Secondaire,Lien potentiel : Informations d’authentification. Vérifier les critères complémentaires avant conclusion.,,EV-04-P;EV-04-C
+V05,A.8.15,Principal,"The application journal records successful logins/logouts and record views, but failed login attempts, SQL injection requests, and the unauthenticated backup download left no trace at all.",,EV-05-P;EV-05-C
+V05,A.8.16,Secondaire,Lien potentiel : Activités de surveillance. Vérifier les critères complémentaires avant conclusion.,,EV-05-P;EV-05-C
+V06,A.8.13,Principal,"A path disclosed via robots.txt serves the full, current database backup (users, patients, consultations) as a plain SQL file with no authentication required.",,EV-06-P;EV-06-C
+V06,A.5.34,Secondaire,Lien potentiel : Vie privée et protection des données personnelles. Vérifier les critères complémentaires avant conclusion.,,EV-06-P;EV-06-C
