@@ -25,6 +25,8 @@ Sur 6 critères testés, 1 est respecté, 1 l’est en partie et 4 ne le sont pa
 - **Indépendance :** Mossaab est aussi responsable de l’application. Une autre personne doit donc relire chaque fiche.
 - **Critères :** ce sont des critères du projet, à valider par Aya. Ils ne remplacent pas le texte de la norme ISO/IEC 27001.
 
+Le pentest a été fait sur la machine du labo, par le VPN (`10.8.0.2:8080`). Cette machine était éteinte pendant l’audit, qui a donc été fait sur une copie locale. Selon l’équipe, les deux utilisent la même version de l’application.
+
 ## Fiches d’audit
 
 Les fichiers de code sont dans `server/src`.
@@ -89,6 +91,33 @@ Les fichiers de code sont dans `server/src`.
 | Écart | Une attaque sur les mots de passe ou un abus du compte admin ne laisse pas de trace dans ce journal |
 | Recommandation | Enregistrer ces événements avec `logEvent`, puis surveiller le journal |
 | Limites | Seule la sauvegarde a été testée. Pour la création et la modification de compte, la preuve est le code |
+
+## Rapprochement avec le pentest
+
+Le rapport de Yousra (28 décembre 2026) confirme 6 failles. Quatre correspondent aux écarts de cet audit. Les deux autres n’étaient pas dans son périmètre, mais le code les confirme.
+
+| Faille | Gravité du rapport | Fiche d’audit | Code concerné |
+| --- | --- | --- | --- |
+| V02 Injection SQL | Critique | AT-04 | `routes/public.js`, ligne 11 |
+| V06 Sauvegarde exposée | Critique | Aucune (A.8.13) | `backup.js`, ligne 8 |
+| V01 Accès au dossier d’un autre patient | Haute | AT-01a | `routes/records.js`, ligne 19 |
+| V03 Connexion sans limite | Haute | AT-02 | `routes/session.js`, ligne 13 |
+| V04 Mots de passe en MD5 sans sel | Haute | Aucune (A.8.24) | `passwords.js`, ligne 4 |
+| V05 Journal incomplet | Moyenne | AT-05 | `routes/session.js`, ligne 18, et `routes/admin.js` |
+
+Deux constats viennent seulement de l’audit : l’attribut `Secure` absent (AT-03) et les actions admin non journalisées (AT-05).
+
+## Corrections proposées
+
+V02 et V06 sont à corriger ensemble. Elles donnent toutes les deux accès aux comptes sans connexion, donc en corriger une seule laisse l’autre chemin ouvert. V01 vient ensuite, car elle expose des données de santé.
+
+| Ordre | Faille | Correction | Effort |
+| --- | --- | --- | --- |
+| 1 | V02 | Passer la recherche en paramètre SQL | 2 lignes |
+| 2 | V06 | Écrire la sauvegarde hors du dossier public | 2 lignes |
+| 3 | V01 | Vérifier que le dossier appartient au patient | 3 lignes |
+
+V03, V04 et V05 demandent plus de travail. Si elles ne sont pas corrigées, elles restent ouvertes dans le registre des risques. L’équipe valide ce choix avant toute modification.
 
 ## Registre des preuves
 
