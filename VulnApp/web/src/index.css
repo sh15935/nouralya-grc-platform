@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-wash: var(--brand-wash);
+  --color-cobalt: #1b45c4;
+  --color-saffron: #f5b52e;
+  --color-ok: var(--ok);
+  --color-ok-wash: var(--ok-wash);
+  --color-wait: var(--wait);
+  --color-wait-wash: var(--wait-wash);
+  --color-bad: var(--bad);
+  --color-bad-wash: var(--bad-wash);
+}
+
+:root {
+  color-scheme: light;
+  --page: #f4f6fb; --card: #ffffff; --sunk: #e9edf6; --line: #dbe1ee;
+  --ink: #0f1b3d; --soft: #56617f;
+  --brand: #1b45c4; --brand-ink: #ffffff; --brand-wash: #e4eafc;
+  --ok: #0b6b4c; --ok-wash: #d9f1e6; --wait: #7d5200; --wait-wash: #fdeec8; --bad: #b0341a; --bad-wash: #fbe3dc;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0a1022; --card: #121a32; --sunk: #1b2543; --line: #29355a;
+  --ink: #eaeefb; --soft: #a0acce;
+  --brand: #86a4ff; --brand-ink: #0a1022; --brand-wash: #1d2b58;
+  --ok: #6fd9ae; --ok-wash: #113a30; --wait: #f7c95f; --wait-wash: #40320f; --bad: #ff9d85; --bad-wash: #461f1a;
+}
+
+@layer base {
+  body { background: var(--page); color: var(--ink); font-family: 'Onest Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; letter-spacing: -0.02em; text-wrap: balance; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 2px; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes turn { from { transform: rotate(-45deg) scale(0.4); opacity: 0; } }
+.rise { animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.tile-star { transform-box: fill-box; transform-origin: center; animation: turn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+dialog::backdrop { background: rgb(8 14 34 / 0.55); backdrop-filter: blur(3px); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
