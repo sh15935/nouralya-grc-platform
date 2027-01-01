@@ -1,3 +1,4 @@
 node_modules/
 web/dist/
 server/public/backup/*.sql
+preuves/
