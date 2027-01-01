@@ -1,0 +1,21 @@
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' 'unsafe-inline'
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Content-Length: 1094
+ETag: W/"446-jq/51XHjQFcPos3YwNkYtEQ5rUc"
+Date: Fri, 01 Jan 2027 21:38:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"id":2,"patient_id":2,"blood_type":"A-","allergies":"Pénicilline","conditions":"Aucune","treatment":"Aucun","birth_date":"1962-06-12","sex":"M","city":"Tanger","insurance":"Mutuelle étudiante","first_name":"Omar","last_name":"Berrahal","email":"omar.berrahal@nouralya.test","phone":"05 00 00 01 12","consultations":[{"id":6,"held_on":"2026-10-09","reason":"Suivi du diabète","diagnosis":"HbA1c à 7,4 %, équilibre à améliorer.","prescription":"Metformine 1000 mg, 2 par jour. Bilan dans 3 mois.","specialty":"Endocrinologie","first_name":"Rim","last_name":"Kabbouri"},{"id":5,"held_on":"2026-06-27","reason":"Fièvre et toux","diagnosis":"Infection virale des voies respiratoires.","prescription":"Paracétamol 1 g si fièvre, repos et hydratation.","specialty":"Médecine générale","first_name":"Salma","last_name":"Benchrif"},{"id":4,"held_on":"2026-01-02","reason":"Suivi du diabète","diagnosis":"HbA1c à 7,4 %, équilibre à améliorer.","prescription":"Metformine 1000 mg, 2 par jour. Bilan dans 3 mois.","specialty":"Endocrinologie","first_name":"Rim","last_name":"Kabbouri"}]}
